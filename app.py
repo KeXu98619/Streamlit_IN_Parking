@@ -296,7 +296,20 @@ def make_base_map():
         ).add_to(m)
     else:
         #default version
-        folium.TileLayer("cartodbpositron", name="Basemap", control=False).add_to(m)
+        #folium.TileLayer("cartodbpositron", name="Basemap", control=False).add_to(m)
+        # Esri Light Gray Canvas (no API key needed); native tiles stop at z16, upscaled beyond
+        esri_attr = "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors"
+        esri_base = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas"
+        folium.TileLayer(
+            tiles=f"{esri_base}/World_Light_Gray_Base/MapServer/tile/{{z}}/{{y}}/{{x}}",
+            attr=esri_attr, name="Basemap", control=False, max_native_zoom=16, max_zoom=20
+        ).add_to(m)
+        folium.TileLayer(
+            tiles=f"{esri_base}/World_Light_Gray_Reference/MapServer/tile/{{z}}/{{y}}/{{x}}",
+            attr=esri_attr, name="Basemap labels", control=False, overlay=True,
+            max_native_zoom=16, max_zoom=20
+        ).add_to(m)
+
         # #Carto Voyager (more detailed, includes major roads and highways):
         # folium.TileLayer(
         #     tiles="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
